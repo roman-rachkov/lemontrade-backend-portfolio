@@ -1,0 +1,103 @@
+header {
+    position: sticky;
+    top: 0;
+    //left: 0;
+    padding: 10px 0;
+    background: $dark-background-color;
+    z-index: 1000000000;
+    a {
+        display: block;
+    }
+
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: $light-text-color;
+            img{
+                width: 52px;
+                height: 52px;
+            }
+        }
+
+        .menu {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            &__item {
+                list-style: none;
+
+                &:not(:last-child) {
+                    margin-right: 21px;
+                }
+
+                &:hover {
+                    .menu__link {
+                        text-decoration: underline;
+                        color: $second-text-color;
+                    }
+                }
+
+                &.active {
+                    .menu__link {
+                        color: $second-text-color;
+                    }
+
+                    &:hover {
+                        cursor: default;
+                        .menu__link {
+                            text-decoration: none;
+                            cursor: default;
+
+                        }
+                    }
+                }
+            }
+
+            &__link {
+                color: $light-text-color;
+
+            }
+        }
+
+        .user {
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            height: 52px;
+
+            &__login {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                //margin-right: 45px;
+                //span {
+                //    display: block;
+                //}
+            }
+
+            &__register {
+                &:hover{
+                    background-color: $disabled-element-color;
+                    svg {
+                        path {
+                            stroke: $second-text-color;
+                        }
+                    }
+                }
+                svg {
+                    path {
+                        stroke: $light-text-color;
+                    }
+                }
+            }
+        }
+    }
+}

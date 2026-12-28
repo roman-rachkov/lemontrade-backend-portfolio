@@ -1,0 +1,269 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #app, .page {
+  height: 100%;
+}
+
+body {
+  font-family: $font-family-sans-serif;
+  font-size: $font-size-base;
+  font-style: normal;
+  font-weight: 500;
+  line-height: $line-height-base;
+  background-color: $dark-background-color;
+  color: $light-text-color;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: $xlDesktopWidth;
+  margin: 0 auto;
+  @include screen-to($xlDesktopWidth) {
+    max-width: $desktopWidth;
+  }
+  @include screen-to($desktopWidth) {
+    max-width: $smDesktopWidth;
+  }
+  @include screen-to($smDesktopWidth) {
+    max-width: $tableWidth;
+  }
+  @include screen-to($tableWidth) {
+    max-width: $smTableWidth;
+  }
+  @include screen-to($smTableWidth) {
+    max-width: $phoneWidth;
+  }
+  @include screen-to($phoneWidth) {
+    max-width: $smPhoneWidth;
+  }
+}
+
+h1 {
+  font-style: normal;
+  font-weight: 800;
+  font-size: 58px;
+  line-height: 80px;
+  letter-spacing: 0.2px;
+}
+
+h2 {
+  font-style: normal;
+  font-weight: bold;
+  font-size: 40px;
+  line-height: 57px;
+  letter-spacing: 0.2px;
+}
+
+h3 {
+  font-style: normal;
+  font-weight: bold;
+  font-size: 28px;
+  line-height: 37px;
+  letter-spacing: 0.1px;
+}
+
+h4 {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 30px;
+  letter-spacing: 0.2px;
+}
+
+h5 {
+  font-style: normal;
+  font-weight: bold;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.1px;
+}
+
+h6 {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0.2px;
+}
+
+a {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  color: $light-text-color;
+
+  &:hover {
+    text-decoration: underline;
+    color: #737373;
+  }
+}
+
+.message {
+  .flash__wrapper {
+    a {
+      color: inherit;
+    }
+  }
+}
+
+
+ul, li, ol {
+  padding: 0;
+  margin: 0;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 25px;
+  height: 52px;
+  background: $primary-color;
+  border-radius: 5px;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  color: $light-text-color;
+
+  &:hover {
+    background-color: $disabled-element-color;
+    color: $second-text-color;
+    text-decoration: none;
+  }
+}
+
+.page__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: calc(100vh - 150px);
+
+  &.development {
+    &:after {
+      content: 'Раздел в разработке!';
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 100000;
+      font-size: 45px;
+      font-weight: 700;
+      @media screen and (max-width: 1200px){
+        font-size: 30px;
+      }
+    }
+  }
+}
+
+.page-wrapper {
+  position: relative;
+}
+
+.screen-wrapper {
+  padding: 60px 0;
+  position: relative;
+}
+
+.side {
+  width: 50%;
+  @include screen-to($phoneWidth) {
+    width: 100%;
+  }
+}
+
+.divider {
+  position: absolute;
+  top: -10px;
+  left: 25%;
+  height: 20px;
+  width: 50%;
+  display: block;
+
+  &:before {
+    content: '';
+    background: url('/img/divider.svg') center / contain no-repeat;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    filter: invert(1);
+  }
+}
+
+[data-tip] {
+  position: relative;
+
+}
+
+[data-tip]:before {
+  content: '';
+  /* hides the tooltip when not hovered */
+  display: none;
+  content: '';
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 5px solid #1a1a1a;
+  position: absolute;
+  top: 30px;
+  left: 35px;
+  z-index: 8;
+  font-size: 0;
+  line-height: 0;
+  width: 0;
+  height: 0;
+}
+
+[data-tip]:after {
+  display: none;
+  content: attr(data-tip);
+  position: absolute;
+  top: 35px;
+  left: 0px;
+  padding: 5px 8px;
+  background: #1a1a1a;
+  color: #fff;
+  z-index: 9;
+  font-size: 0.75em;
+  height: 18px;
+  line-height: 18px;
+  -webkit-border-radius: 3px;
+  -moz-border-radius: 3px;
+  border-radius: 3px;
+  white-space: nowrap;
+  word-wrap: normal;
+}
+
+.mobileHidden {
+  @include screen-to($phoneWidth) {
+    display: none!important;
+  }
+}
+
+[data-tip]:hover:before,
+[data-tip]:hover:after {
+  display: block;
+}
+
+@import "app/includes/header";
+@import "app/includes/card";

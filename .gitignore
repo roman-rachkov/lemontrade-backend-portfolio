@@ -1,0 +1,11 @@
+.env
+.env.*
+*.sql
+*.pem
+*.key
+*.pfx
+*.zip
+vendor/
+node_modules/
+storage/logs/
+.DS_Store

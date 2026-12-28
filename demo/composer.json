@@ -1,0 +1,9 @@
+{
+  "name": "roman-rachkov/lemontrade-backend-sample",
+  "description": "Sanitized Laravel portfolio sample for scheduled background imports",
+  "type": "project",
+  "require": {"php": "^8.4", "laravel/framework": "^12.0"},
+  "autoload": {"psr-4": {"App\\": "app/"}},
+  "scripts": {"test": "php tests/run.php"},
+  "config": {"sort-packages": true, "allow-plugins": false}
+}
